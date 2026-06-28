@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro-Neon Rock Paper Scissors</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Confetti canvas overlay for victory celebration -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Glassmorphic Container -->
+    <main class="game-container">
+        <!-- Title Header -->
+        <header class="game-header">
+            <h1 class="glow-title">CYBER SHIFT</h1>
+            <p class="subtitle">Rock Paper Scissors Duel</p>
+        </header>
+
+        <!-- Match Settings Selector -->
+        <section class="config-panel">
+            <span class="config-label">Match Target:</span>
+            <div class="series-selector">
+                <button class="btn-tab active" data-target="3">Best of 3</button>
+                <button class="btn-tab" data-target="5">Best of 5</button>
+                <button class="btn-tab" data-target="infinite">Endless</button>
+            </div>
+        </section>
+
+        <!-- Scoreboard -->
+        <section class="scoreboard">
+            <div class="score-card player-card" id="card-player">
+                <span class="actor-name">YOU</span>
+                <span class="actor-score" id="score-player">0</span>
+            </div>
+            <div class="score-card rounds-card">
+                <span class="round-label">ROUND</span>
+                <span class="round-count" id="count-round">1</span>
+            </div>
+            <div class="score-card cpu-card" id="card-cpu">
+                <span class="actor-name">CPU</span>
+                <span class="actor-score" id="score-cpu">0</span>
+            </div>
+        </section>
+
+        <!-- Duel Arena (Face-off zone) -->
+        <section class="arena-container">
+            <div class="arena" id="duel-arena">
+                <!-- Player Choice Card -->
+                <div class="arena-card player-arena-card" id="arena-player">
+                    <span class="card-owner">YOUR MOVE</span>
+                    <div class="choice-visual" id="visual-player">
+                        <!-- Default placeholder icon -->
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Match VS Text/State -->
+                <div class="vs-container" id="vs-divider">
+                    <span class="vs-text">VS</span>
+                </div>
+
+                <!-- CPU Choice Card -->
+                <div class="arena-card cpu-arena-card" id="arena-cpu">
+                    <span class="card-owner">CPU MOVE</span>
+                    <div class="choice-visual" id="visual-cpu">
+                        <!-- Default placeholder icon -->
+                        <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <!-- Interactive Round Message Banner -->
+            <div class="round-status-banner">
+                <span id="round-status-text">Select your weapon to begin...</span>
+            </div>
+        </section>
+
+        <!-- User Weapon Selection Panel -->
+        <section class="weapon-panel">
+            <button class="weapon-btn" id="btn-rock" data-weapon="rock" title="Choose Rock">
+                <div class="weapon-icon-wrapper">
+                    <!-- Rock (Stone/Fist) SVG -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="weapon-svg">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="weapon-label">Rock</span>
+            </button>
+            <button class="weapon-btn" id="btn-paper" data-weapon="paper" title="Choose Paper">
+                <div class="weapon-icon-wrapper">
+                    <!-- Paper (Document/Hand) SVG -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="weapon-svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                </div>
+                <span class="weapon-label">Paper</span>
+            </button>
+            <button class="weapon-btn" id="btn-scissors" data-weapon="scissors" title="Choose Scissors">
+                <div class="weapon-icon-wrapper">
+                    <!-- Scissors SVG -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="weapon-svg">
+                        <circle cx="6" cy="6" r="3" />
+                        <circle cx="6" cy="18" r="3" />
+                        <line x1="9.8" y1="8.2" x2="20" y2="17" />
+                        <line x1="9.8" y1="15.8" x2="20" y2="7" />
+                    </svg>
+                </div>
+                <span class="weapon-label">Scissors</span>
+            </button>
+        </section>
+
+        <!-- Bottom Controls -->
+        <footer class="game-controls">
+            <button id="btn-sound" class="btn-circle" title="Toggle Sound">
+                <!-- Sound On Icon (Default) -->
+                <svg id="sound-on-icon" class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <!-- Sound Off Icon (Hidden) -->
+                <svg id="sound-off-icon" class="control-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+            </button>
+            <button id="btn-reset-scores" class="btn-rect">Reset Scores</button>
+        </footer>
+    </main>
+
+    <!-- Overlay Screen for Game / Series Over -->
+    <div id="overlay-screen" class="overlay hidden">
+        <div class="overlay-card">
+            <h2 id="overlay-result-text">MATCH WON!</h2>
+            <p id="overlay-subtext">You dominated the machine</p>
+            <button id="btn-overlay-close" class="btn-rect btn-primary btn-large">Battle Again</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
